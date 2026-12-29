@@ -1,4 +1,16 @@
 services:
+  app:
+    build: .
+    env_file: server/.env
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/sweety
+      PORT: 4000
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+
   db:
     image: postgres:17
     environment:
